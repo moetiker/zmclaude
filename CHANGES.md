@@ -19,6 +19,7 @@
 - The reply subject is built as in the web client: `Re:`, `Fw:` and `Fwd:` are removed and `Re: ` is put in front, so `AW: x` becomes `Re: AW: x`.
 
 ### Fixed
+- `--update` no longer refuses to replace a draft with an attached mail because of the attachments inside that mail; the attached mail counts as one attachment.
 - `draft --all` no longer drops recipients whose address belongs to another identity of the account, such as a colleague one may send as.
 - `zmclaude login` without a terminal stops when standard input is empty instead of sending an empty password.
 

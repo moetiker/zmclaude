@@ -457,6 +457,25 @@ def test_html_to_text_treats_source_line_breaks_as_spaces(z, fragment, expected)
     assert z.html_to_text(fragment) == expected
 
 
+ATTACHED_MAIL = {"id": "9", "mp": [{"part": "1", "ct": "multipart/mixed", "mp": [
+    {"part": "1.1", "ct": "text/html", "body": True, "content": "<div>Hi</div>"},
+    {"part": "1.2", "ct": "message/rfc822", "cd": "attachment", "filename": "old.eml", "mp": [
+        {"part": "1.2.1", "ct": "multipart/mixed", "mp": [
+            {"part": "1.2.1.1", "ct": "text/plain", "body": True, "content": "x"},
+            {"part": "1.2.1.2", "ct": "image/png", "cd": "attachment", "filename": "sketch.png"},
+            {"part": "1.2.1.3", "ct": "image/png", "ci": "<c1>", "filename": "logo.png"}]}]}]}]}
+
+
+def test_lost_parts_counts_an_attached_mail_as_one_attachment(z):
+    assert z.lost_parts(ATTACHED_MAIL, set(), {"old.eml"}) == []
+    assert z.lost_parts(ATTACHED_MAIL, set(), set()) == ["old.eml"]
+
+
+def test_attachments_still_lists_the_parts_of_an_attached_mail(z):
+    assert [name for _, name, *_ in z.attachment_parts(ATTACHED_MAIL)] == [
+        "old.eml", "sketch.png", "logo.png"]
+
+
 def test_backup_removes_copies_older_than_a_week(z):
     z.BACKUP_DIR.mkdir()
     old, recent = z.BACKUP_DIR / "old.eml", z.BACKUP_DIR / "recent.eml"
