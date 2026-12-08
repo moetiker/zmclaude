@@ -476,6 +476,19 @@ def test_attachments_still_lists_the_parts_of_an_attached_mail(z):
         "old.eml", "sketch.png", "logo.png"]
 
 
+# Apple Mail puts a scanned PDF inline between two text parts; Zimbra marks
+# all three as body parts
+INLINE_PDF = {"id": "7", "mp": [{"part": "TEXT", "ct": "multipart/mixed", "mp": [
+    {"part": "1", "ct": "text/plain", "body": True, "content": "Hi"},
+    {"part": "2", "ct": "application/pdf", "cd": "inline", "body": True,
+     "filename": "Scan.pdf", "s": 416842},
+    {"part": "3", "ct": "text/plain", "body": True, "content": "Jane"}]}]}
+
+
+def test_attachments_lists_a_named_inline_part(z):
+    assert z.attachment_parts(INLINE_PDF) == [("2", "Scan.pdf", "application/pdf", 416842)]
+
+
 def test_backup_removes_copies_older_than_a_week(z):
     z.BACKUP_DIR.mkdir()
     old, recent = z.BACKUP_DIR / "old.eml", z.BACKUP_DIR / "recent.eml"

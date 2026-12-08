@@ -931,11 +931,13 @@ def upload_data(data, name, ctype):
 def attachment_parts(part, into_messages=True):
     """Return [(part number, filename, content type, size)] of real attachments.
 
+    A part with a file name counts even when Zimbra marks it as body: Apple
+    Mail sends a PDF inline between two text parts.
     into_messages=False leaves out the parts of attached mails.
     """
     found = []
     def walk(p):
-        if p.get("cd") == "attachment" or (p.get("filename") and not p.get("body")):
+        if p.get("cd") == "attachment" or p.get("filename"):
             found.append((p["part"], p.get("filename", ""), p.get("ct", ""), p.get("s", 0)))
         if into_messages or p.get("ct") != "message/rfc822":
             for sub in p.get("mp", []):
