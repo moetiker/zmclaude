@@ -16,6 +16,7 @@ Usage:
   zmclaude attachments ID             list attachments
   zmclaude save ID PART [DIR]         save an attachment
   zmclaude fixhtml ID [--trash]       import a copy Zimbra can display
+  zmclaude trash ID [ID ...]          move messages to the trash
   zmclaude contacts QUERY             look up addresses in contacts and GAL
   zmclaude free [--start D] [--days N]  free times from the calendar
   zmclaude calendars                  list the calendars
@@ -666,6 +667,11 @@ def cmd_fixhtml(args):
     if args.trash:
         call("MsgActionRequest", {"action": {"op": "trash", "id": args.id}})
         print(f"original {args.id} moved to the trash")
+
+
+def cmd_trash(args):
+    call("MsgActionRequest", {"action": {"op": "trash", "id": ",".join(args.ids)}})
+    print(f"{len(args.ids)} message(s) moved to the trash")
 
 
 def cmd_contacts(args):
@@ -1413,6 +1419,9 @@ def main():
     p.add_argument("id")
     p.add_argument("--trash", action="store_true", help="move the original to the trash")
     p.set_defaults(func=cmd_fixhtml)
+    p = sub.add_parser("trash", help="move messages to the trash")
+    p.add_argument("ids", nargs="+", metavar="ID")
+    p.set_defaults(func=cmd_trash)
     p = sub.add_parser("contacts", help="look up addresses in contacts and GAL")
     p.add_argument("query")
     p.set_defaults(func=cmd_contacts)

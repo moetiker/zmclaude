@@ -252,6 +252,14 @@ def test_fixhtml_trash_moves_the_original(z):
     assert ("MsgActionRequest", {"action": {"op": "trash", "id": "7"}}) in calls
 
 
+def test_trash_moves_all_messages_in_one_request(z, capsys):
+    calls = []
+    z.call = lambda request, body, ns=None: calls.append((request, body)) or {}
+    z.cmd_trash(types.SimpleNamespace(ids=["acct:1", "acct:2"]))
+    assert calls == [("MsgActionRequest", {"action": {"op": "trash", "id": "acct:1,acct:2"}})]
+    assert "2 message(s)" in capsys.readouterr().out
+
+
 def test_fixhtml_with_nothing_to_fix_imports_nothing(z):
     with pytest.raises(SystemExit, match="nothing to fix"):
         fixhtml(z, mail("<html><body>ok</body></html>", "8bit"))

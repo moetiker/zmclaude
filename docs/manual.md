@@ -85,6 +85,7 @@ and stores it with **draft**.
 - `attachments ID`: List the attachments of a message with part number, type, size and file name.
 - `save ID PART [DIR]`: Save attachment *PART* of message *ID* into *DIR*, by default `attachments` in the current directory, and print the path. An existing file is never overwritten: the name gets a number, as in `report-1.pdf`. A name that starts with a dot gets a leading `_`.
 - `fixhtml ID [--trash]`: Remove comment ends (`-->` or `<![endif]-->`) from the `<style>` blocks of message *ID* that contain no `<!--`, which the web client otherwise shows as an empty page, and import the repaired copy into the same folder with the date, flags and tags of the original. `--trash` moves the original to the trash. A message with nothing to repair is left as it is and the command exits 1.
+- `trash ID [ID ...]`: Move the messages to the trash, the trash of the owning account for messages in a shared folder. They stay there until the trash is emptied.
 - `contacts QUERY`: Look up addresses in the contacts and the global address list.
 - `free [--start YYYY-MM-DD] [--days N]`: Print the free times from the calendar per working day, see **OPTIONS**.
 - `calendars`: List the calendars with ID and folder path, mounted calendars of other accounts included.
