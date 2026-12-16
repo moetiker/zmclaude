@@ -9,6 +9,7 @@
 - `zmclaude event SUBJECT START [END]` adds an all-day or timed event to a calendar, chosen with `--calendar`. It has no attendees, so no invitation goes out. `zmclaude calendars` lists the calendars.
 - `zmclaude login --gui` asks for the password and the 2FA code in dialog windows, so a login works where no terminal is available.
 - `zmclaude fixhtml ID` repairs a mail that the Zimbra web client shows as an empty page and imports the repaired copy next to the original. `--trash` moves the original to the trash.
+- `zmclaude trash ID [ID ...]` moves messages to the trash, the trash of the owning account for messages in a shared folder.
 
 - `zmclaude draft --subject TEXT` sets the subject of a reply.
 - `draft`, `forward` and `new` with `--update` save the old draft to `~/.cache/zmclaude/backup/` and refuse to drop images or attachments the new version does not carry, unless `--drop-images` is given. `fixhtml` saves the original there as well. Backups older than seven days are removed.
